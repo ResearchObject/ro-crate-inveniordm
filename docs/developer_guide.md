@@ -25,12 +25,12 @@ If you do not already have `poetry` installed, install it following the [Poetry 
 Then install dependencies from `poetry.lock`:
 
 ```bash
-poetry install
+poetry install --with dev
 ```
 
 Activate the virtual environment:
 ```bash
-poetry shell
+eval $(poetry env activate)
 ```
 
 ## Run tests
