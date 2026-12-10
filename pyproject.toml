@@ -6,7 +6,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "rocrate-inveniordm"
-version = "2.1.0"
+version = "2.2.0"
 description = "Upload RO-Crates to InvenioRDM and automatically fill the metadata. Supports any InvenioRDM instance, including Zenodo."
 authors = [
     "Philipp Beer",
