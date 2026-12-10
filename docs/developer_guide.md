@@ -54,7 +54,7 @@ pytest
 1. Add new contributors as authors to the files above
 1. Make a git tag for the release and push it to GitHub
 1. Run `poetry build`
-1. Run `poetry publish -u <username> -p <password_or_api_key>`
+1. Run `poetry publish -u <username> -p <password_or_api_key>`. Note that if using an API key with PyPI, `<username>` should be `__token__`, not your PyPI username.
 1. Create a release on GitHub, including the build artifacts
 
 ## Project structure
