@@ -67,6 +67,14 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "-u",
+        "--update",
+        help="Id or URL of an existing record to update instead of creating a new "
+        "record: a published record gets a new version, a draft record is overwritten",
+        type=str,
+        action="store",
+    )
+    parser.add_argument(
         "-z",
         "--zip",
         help="Instead of uploading all the files within the crate, create and upload a "
@@ -92,6 +100,7 @@ def main():
         omit_roc_files=omit_roc_files,
         publish=publish,
         use_zip=use_zip,
+        update=args.update,
     )
 
 
@@ -102,6 +111,7 @@ def deposit(
     omit_roc_files: bool = False,
     publish: bool = False,
     use_zip: bool = False,
+    update: str | None = None,
 ):
     """
     The main function of the script.
@@ -122,6 +132,9 @@ def deposit(
     :param publish: Publish the record after uploading. Defaults to False
     :param zip: Instead of uploading all the files within the crate, create and upload a
         single zip file containing the whole crate. Defaults to False
+    :param update: Id or URL of an existing record to update instead of creating a
+        new record. A published record gets a new version, a draft record is
+        overwritten. Defaults to None
     :return: The ID of the created record, or None if no record was created.
     """
 
@@ -152,7 +165,9 @@ def deposit(
         print("Created datacite-out.json, skipping upload.")
         return None
     else:
-        record_id = uploader.deposit(data_cite_metadata, all_files, publish=publish)
+        record_id = uploader.deposit(
+            data_cite_metadata, all_files, publish=publish, update=update
+        )
 
         print(f"Successfully created record {record_id}")
         return record_id
