@@ -72,6 +72,16 @@ rocrate_inveniordm test-ro-crate.zip
 
 The `ro-crate-metadata.json` file must be at the root of the zip file, or inside a single top-level directory. The `-o` option cannot be used with a zipped crate.
 
+### Updating an existing record
+
+To update an existing record instead of creating a new one, pass its id or URL with the `-u` option. For example,
+
+```
+rocrate_inveniordm -u https://zenodo.org/records/123456 test-ro-crate
+```
+
+If the record is published, a new version of it is created with the new metadata and files. If the record is an unpublished draft, its metadata and files are replaced. As for a new record, the result is a draft unless the `-p` option is used.
+
 ### Manually verifying DataCite conversion before upload
 
 This tool is a *best-effort* approach. After converting the metadata file, the resulting DataCite file is stored as `datacite-out.json` in the root directory. You can adjust the generated DataCite file as needed, and can run the program in two stages to facilitate this:
